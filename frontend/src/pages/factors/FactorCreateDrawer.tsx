@@ -85,6 +85,7 @@ export default function FactorCreateDrawer({
     }
     if (!unit.trim()) errors.unit = '请填写单位，如 kgCO2e/kWh'
     if (!version.trim()) errors.version = '请填写版本，如 official-2022'
+    if (isDemo === 'false' && !origin.trim()) errors.origin = '有来源的因子必须填写可核查的发布机构或资料出处'
     return errors
   }
 
@@ -254,12 +255,13 @@ export default function FactorCreateDrawer({
             onChange={(event) => setIsDemo(event.target.value)}
           >
             <option value="true">项目因子</option>
-            <option value="false">官方因子</option>
+            <option value="false">已登记来源因子</option>
           </SwissSelect>
         </SwissField>
 
         <div className="factors-form__full">
-          <SwissField label="来源" htmlFor="factor-create-origin">
+          <SwissField label="来源" htmlFor="factor-create-origin" required={isDemo === 'false'} error={fieldErrors.origin}
+            hint="填写发布机构、文件名称及年份；登记来源不代表平台已做第三方认证">
             <SwissInput
               id="factor-create-origin"
               value={origin}

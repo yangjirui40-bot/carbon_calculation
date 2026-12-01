@@ -12,16 +12,11 @@ from ..deps import get_current_user, require_admin, tenant_company_id
 from ..models import EmissionFactor, User
 from ..services import factor_rows
 from ..schemas import FactorCreate
+from algorithm_pkg.models.core import CalculationError, SCOPE_BY_CATEGORY, validate_factor_compatibility
 
 router = APIRouter(prefix="/factors", tags=["排放因子"])
 
-_CATEGORY_SCOPE = {
-    "diesel_combustion": "scope1",
-    "electricity": "scope2",
-    "electronic_components": "scope3",
-    "pcb_materials": "scope3",
-    "packaging_materials": "scope3",
-}
+_CATEGORY_SCOPE = SCOPE_BY_CATEGORY
 
 
 def _to_dict(f: EmissionFactor) -> dict:
@@ -68,6 +63,12 @@ def create_factor(payload: FactorCreate, db: Session = Depends(get_db), _: User 
         raise HTTPException(status_code=400, detail="因子编号已存在")
     data = payload.model_dump()
     data["scope"] = payload.scope if payload.scope else _CATEGORY_SCOPE.get(payload.category, "scope3")
+    if not payload.is_demo and not (payload.origin or "").strip():
+        raise HTTPException(status_code=422, detail="非演示因子必须登记可核查的来源")
+    try:
+        validate_factor_compatibility(data)
+    except CalculationError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
     f = EmissionFactor(**data)
     db.add(f)
     db.commit()
@@ -140,7 +141,16 @@ async def import_factors(file: UploadFile = File(...), db: Session = Depends(get
         if fid.startswith("TEN_"):
             raise HTTPException(422,"企业版本需通过企业因子入口维护")
         category = (row.get("category") or "").strip()
-        scope = _CATEGORY_SCOPE.get(category, "scope3")
+        scope = (row.get("scope") or "").strip() or _CATEGORY_SCOPE.get(category, "scope3")
+        is_demo = (row.get("is_demo", "true") or "true").lower() == "true"
+        if not is_demo and not (row.get("origin") or "").strip():
+            raise HTTPException(status_code=422, detail=f"因子 {fid} 缺少可核查来源")
+        try:
+            validate_factor_compatibility({"factor_id": fid, "category": category, "scope": scope,
+                                           "value": row.get("value"), "unit": (row.get("unit") or "").strip(),
+                                           "version": (row.get("version") or "imported").strip()})
+        except CalculationError as exc:
+            raise HTTPException(status_code=422, detail=f"因子 {fid}：{exc}") from exc
         existing = db.query(EmissionFactor).filter(EmissionFactor.factor_id == fid).first()
         factor = existing or EmissionFactor(factor_id=fid, category=category, scope=scope)
         factor.category = category
@@ -150,7 +160,7 @@ async def import_factors(file: UploadFile = File(...), db: Session = Depends(get
         factor.version = (row.get("version") or "imported").strip()
         factor.origin = (row.get("origin") or "").strip()
         factor.price_basis = (row.get("price_basis") or "").strip() or None
-        factor.is_demo = (row.get("is_demo", "true") or "true").lower() == "true"
+        factor.is_demo = is_demo
         if existing is None:
             db.add(factor)
         created += 1

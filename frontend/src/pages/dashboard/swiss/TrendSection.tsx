@@ -32,7 +32,7 @@ export default function TrendSection({ trend }: { trend: DashboardTrend }) {
     const monthly=trend.monthly_budget_kgco2e
     const last=history.at(-1)
     return {
-      color:[color.s2, color.accent, color.fail],
+      color:[color.ink, color.accent, color.muted],
       tooltip:{trigger:'axis',renderMode:'richText',valueFormatter:value=>typeof value==='number'?formatNumber(value)+' tCO₂e':'暂无'},
       legend:{top:2,right:2,textStyle:{color:color.muted,fontSize:11},itemWidth:20,itemHeight:6},
       grid:{left:12,right:16,top:46,bottom:10,containLabel:true},
@@ -41,7 +41,7 @@ export default function TrendSection({ trend }: { trend: DashboardTrend }) {
       series:[
         {type:'line',name:'月度实绩',symbol:'circle',symbolSize:6,lineStyle:{width:3},areaStyle:{opacity:0.08},
          data:months.map(period=>{const p=actual.get(period);return p?{value:p.total/1000,run:p.run_id}:null})},
-        ...(forecast.length?[{type:'line' as const,name:'线性预测',symbol:'diamond',symbolSize:6,lineStyle:{type:'dashed' as const},
+        ...(forecast.length?[{type:'line' as const,name:'近三月均值参考',symbol:'diamond',symbolSize:6,lineStyle:{type:'dashed' as const},
           data:months.map(period=>{const v=projected.get(period);return v!=null?{value:v/1000,itemStyle:{color:monthly!=null && period.startsWith(trend.budget_year+'-') && v>monthly?color.fail:color.accent}}:period===last?.period?last.total/1000:null})}]:[]),
         ...(monthly==null?[]:[{type:'line' as const,name:'月度预算',symbol:'none',lineStyle:{type:'dotted' as const,width:2},
           data:months.map(period=>period.startsWith(trend.budget_year+'-')?monthly/1000:null)}])
@@ -49,15 +49,15 @@ export default function TrendSection({ trend }: { trend: DashboardTrend }) {
     }
   }, [trend])
   return (
-    <SwissSection title="月度核算趋势" extra="tCO₂e">
+    <SwissSection title="月度排放与预算" extra="单位 tCO₂e">
       {trend.historical.length ? (
         <>
-          <BaseChart option={option} ariaLabel="成功月度核算及线性估算，具体数据见下方明细" height={232} onItemClick={item=>{
+          <BaseChart option={option} ariaLabel="成功月度核算、近三月均值参考和月度预算，具体数据见下方明细" height={304} onItemClick={item=>{
             if(item && typeof item==='object' && 'run' in item && typeof item.run==='string')navigate('/dashboard?run='+encodeURIComponent(item.run))
           }} />
-          <p className="dash-card__note">{trend.forecast.length ? '点实绩月份可切换快照。虚线按近月数据线性外推。' : '至少有连续三个月的单月核算快照时才生成趋势估算。'}</p>
+          <p className="dash-card__note">{trend.forecast.length ? '实线为成功核算快照；虚线只把最近连续三个月的平均值平移至未来三个月，供预算比较，不代表预测或减排承诺。点实绩月份可追溯快照。' : '有连续三个月的单月核算快照后，才显示近三月均值参考。缺月不补零。'}</p>
           {trend.exceed_warning && <p className="dash-quality" role="status">
-            部分预测月份超过月度预算，红色点标出对应月份。
+            如维持近三月平均排放水平，部分参考月份高于月度预算；红色点标出对应月份。
           </p>}
           <details className="dash-data">
             <summary>查看月度数据</summary>
@@ -65,7 +65,7 @@ export default function TrendSection({ trend }: { trend: DashboardTrend }) {
               <thead><tr><th>月份</th><th>口径</th><th>排放 kgCO₂e</th></tr></thead>
               <tbody>
                 {trend.historical.map((point) => <tr key={point.period}><td>{point.run_id ? <Link to={`/dashboard?run=${point.run_id}`}>{point.period}</Link> : point.period}</td><td>核算快照</td><td>{formatEmission(point.total)}</td></tr>)}
-                {trend.forecast.map((point) => <tr key={point.period}><td>{point.period}</td><td>估算</td><td>{formatEmission(point.total)}</td></tr>)}
+                {trend.forecast.map((point) => <tr key={point.period}><td>{point.period}</td><td>近三月均值参考</td><td>{formatEmission(point.total)}</td></tr>)}
               </tbody>
             </table>
           </details>

@@ -34,6 +34,16 @@ export type SwissRailProps = {
 
 export default function SwissRail({ items, groups, activeKey }: SwissRailProps) {
   const [open, setOpen] = useState(false)
+  const [query, setQuery] = useState('')
+  const [groupOverrides, setGroupOverrides] = useState<Record<string, boolean>>({})
+  const needle = query.trim().toLocaleLowerCase()
+  const activeGroup = groups?.find(group => group.items.some(item => item.key === activeKey))?.key
+  const visibleItems = items?.filter(item => item.label.toLocaleLowerCase().includes(needle))
+  const visibleGroups = groups?.map(group => ({
+    ...group,
+    items: group.items.filter(item => item.label.toLocaleLowerCase().includes(needle)),
+  })).filter(group => group.items.length > 0)
+  const visibleCount = (visibleItems?.length ?? 0) + (visibleGroups?.reduce((total, group) => total + group.items.length, 0) ?? 0)
 
   function renderItems(list: SwissRailItem[]) {
     return list.map((item) => {
@@ -65,13 +75,25 @@ export default function SwissRail({ items, groups, activeKey }: SwissRailProps) 
         <span>{open ? '收起' : '展开'}</span>
       </button>
       <div id="carbon-navigation" className="swiss-rail__navigation-items" data-open={open}>
-        {items && renderItems(items)}
-        {groups?.map((group) => (
+        <label className="swiss-rail__search">
+          <span>查找功能</span>
+          <input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="如：因子、报告、模拟" />
+        </label>
+        {visibleItems && renderItems(visibleItems)}
+        {visibleGroups?.map((group) => (
           <div className="swiss-rail__group" key={group.key}>
-            <div className="swiss-rail__group-label">{group.label}</div>
-            {renderItems(group.items)}
+            <button className="swiss-rail__group-label" type="button"
+              aria-expanded={Boolean(needle) || (groupOverrides[group.key] ?? group.key === activeGroup)}
+              disabled={Boolean(needle)}
+              onClick={() => setGroupOverrides(current => ({ ...current,
+                [group.key]: !(current[group.key] ?? group.key === activeGroup),
+              }))}>
+              <span>{group.label}</span><small>{group.items.length}</small><span className="swiss-rail__chevron" aria-hidden="true">⌄</span>
+            </button>
+            {(needle || (groupOverrides[group.key] ?? group.key === activeGroup)) && renderItems(group.items)}
           </div>
         ))}
+        {needle && visibleCount === 0 && <p className="swiss-rail__empty">未找到对应功能，可换个关键词。</p>}
       </div>
     </nav>
   )

@@ -60,11 +60,16 @@ export default function OperationsOverview({ summary, documentCount, reviewCount
           </Link>
         </section>
       </div>
-      <div className="ops-analytics" aria-label="分析模块">
-        <Link to="/dashboard?view=flow">排放桑基图 <ArrowRightOutlined /></Link>
-        <Link to="/supply-chain">供应链碳热力图 <ArrowRightOutlined /></Link>
-        <Link to="/simulator">减排模拟器与投资仪表盘 <ArrowRightOutlined /></Link>
-      </div>
+      <section className="ops-analysis" aria-labelledby="ops-analysis-title">
+        <header><span>ANALYSIS PATHS</span><h2 id="ops-analysis-title">从问题进入分析</h2><p>各分析页保留核算来源；缺少数据时会提示补录，不把空白视为零排放。</p></header>
+        <div className="ops-analytics">
+          <Link to="/dashboard?view=flow"><span><b>排放从哪里来</b><small>范围占比与桑基流向</small></span><ArrowRightOutlined /></Link>
+          <Link to="/supply-chain"><span><b>哪家供应商需跟进</b><small>披露覆盖与碳热力图</small></span><ArrowRightOutlined /></Link>
+          <Link to="/simulator"><span><b>哪个方案值得投入</b><small>减排情景与投资回报</small></span><ArrowRightOutlined /></Link>
+          <Link to="/products"><span><b>产品碳足迹如何分摊</b><small>物料、因子与产品核算</small></span><ArrowRightOutlined /></Link>
+          <Link to="/reports"><span><b>如何对外说明结果</b><small>报告、证据与导出</small></span><ArrowRightOutlined /></Link>
+        </div>
+      </section>
     </>
   )
 }

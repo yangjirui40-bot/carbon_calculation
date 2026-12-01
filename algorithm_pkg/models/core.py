@@ -5,6 +5,7 @@ import math
 
 SCOPE_BY_CATEGORY = {
     "diesel_combustion": "scope1",
+    "gasoline_combustion": "scope1",
     "electricity": "scope2",
     "electronic_components": "scope3",
     "pcb_materials": "scope3",
@@ -13,6 +14,7 @@ SCOPE_BY_CATEGORY = {
 
 EXPECTED_FACTOR_UNITS = {
     "diesel_combustion": "kgCO2e/L",
+    "gasoline_combustion": "kgCO2e/L",
     "electricity": "kgCO2e/kWh",
     "electronic_components": "kgCO2e/CNY",
     "pcb_materials": "kgCO2e/CNY",
@@ -20,6 +22,12 @@ EXPECTED_FACTOR_UNITS = {
 }
 
 CUSTOM_UNITS = {
+    "diesel_combustion": {"L"},
+    "gasoline_combustion": {"L"},
+    "electricity": {"kWh"},
+    "electronic_components": {"CNY"},
+    "pcb_materials": {"CNY"},
+    "packaging_materials": {"CNY"},
     "natural_gas": {"m3", "kWh"},
     "refrigerants": {"kg"},
     "purchased_heat": {"kWh", "GJ"},
@@ -54,6 +62,26 @@ def validate_factor(factor: dict) -> None:
     value = _number(factor["value"], "factor.value")
     if value < 0:
         raise CalculationError("排放因子不能小于 0")
+
+
+def validate_factor_compatibility(factor: dict) -> None:
+    """Reject factors that could be saved but never used by enterprise accounting."""
+    validate_factor(factor)
+    category = factor["category"]
+    if category not in SCOPE_BY_CATEGORY:
+        raise CalculationError(f"暂不支持的因子业务类别：{category}")
+    expected_scope = SCOPE_BY_CATEGORY[category]
+    if factor.get("scope") != expected_scope:
+        raise CalculationError(f"类别 {category} 必须归入 {expected_scope}")
+    unit = factor["unit"]
+    if category in CUSTOM_UNITS:
+        numerator, separator, denominator = unit.partition("/")
+        if not separator or numerator not in {"kgCO2e", "kgCO2"} or denominator not in CUSTOM_UNITS[category]:
+            raise CalculationError(f"类别 {category} 不支持因子单位 {unit}")
+    else:
+        expected_unit = EXPECTED_FACTOR_UNITS[category]
+        if unit not in {expected_unit, expected_unit.replace("CO2e", "CO2")}:
+            raise CalculationError(f"类别 {category} 要求 {expected_unit} 或 CO2 口径")
 
 def calculate_record(record: dict, factors: dict[str, dict]) -> dict:
     """计算单条已确认业务记录，返回统一结果结构。"""

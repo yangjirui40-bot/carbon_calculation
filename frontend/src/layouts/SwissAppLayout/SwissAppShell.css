@@ -104,6 +104,7 @@
   .swiss-app__brand-sub, .carbon-avatar, .carbon-account__name { display: none; }
   .swiss-app__header-right { gap: 9px; font-size: 12px; }
   .carbon-company { max-width: 44vw; }
+  .carbon-company.is-static { display: none; }
   .swiss-app__body { grid-template-columns: minmax(0, 1fr); }
   .swiss-app__rail { position: relative; top: 0; height: auto; padding: 0; border-right: 0; border-bottom: 1px solid var(--rule); }
   .swiss-app__content { padding: 0 14px 24px; }

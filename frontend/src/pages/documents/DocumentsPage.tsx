@@ -13,7 +13,8 @@ import { useCompany } from '../../context/CompanyContext'
 import DocumentsList from './swiss/DocumentsList'
 import DocumentsUploadPanel from './swiss/DocumentsUploadPanel'
 import LocalRecords from './LocalRecords'
-import ManualEntrySheet from './ManualEntrySheet'
+import RecordCreateDrawer from '../records/RecordCreateDrawer'
+import { useFactorsOptions } from '../records/useFactorsOptions'
 import './DocumentsPage.css'
 
 /** 单据管理采用方案 2 · 上传工作区，数据来自 /api/v1/documents */
@@ -37,6 +38,7 @@ export default function DocumentsPage() {
   const [actionError, setActionError] = useState<string | null>(null)
   const [records, setRecords] = useState<BusinessRecord[]>([])
   const [drawerOpen, setDrawerOpen] = useState(false)
+  const { factors, loading: factorsLoading, error: factorsError, reload: retryFactors } = useFactorsOptions()
   const loadSeq = useRef(0)
 
   useEffect(() => {
@@ -199,9 +201,13 @@ export default function DocumentsPage() {
         </main>
       </div>
 
-      <ManualEntrySheet
+      <RecordCreateDrawer
         open={drawerOpen}
         companyId={effectiveCompanyId}
+        factors={factors}
+        factorsLoading={factorsLoading}
+        factorsError={factorsError}
+        onRetryFactors={retryFactors}
         onClose={() => setDrawerOpen(false)}
         onCreated={(record) => {
           setRecords((prev) => [record, ...prev])

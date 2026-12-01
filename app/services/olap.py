@@ -18,14 +18,9 @@ from ..models import (
     Supplier,
 )
 from . import load_factors_from_db
+from algorithm_pkg.models.core import SCOPE_BY_CATEGORY
 
-_CATEGORY_SCOPE = {
-    "diesel_combustion": "scope1",
-    "electricity": "scope2",
-    "electronic_components": "scope3",
-    "pcb_materials": "scope3",
-    "packaging_materials": "scope3",
-}
+_CATEGORY_SCOPE = SCOPE_BY_CATEGORY
 
 
 def refresh_olap(db, company_id: int | None = None) -> dict:

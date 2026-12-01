@@ -20,6 +20,7 @@ import { formatDateTime } from '../../utils/format'
 import type { DashboardData } from './types'
 import './DashboardPage.css'
 import './monitor.css'
+import './dashboard-refinement.css'
 
 function errorMessage(error: unknown): string {
   return error instanceof Error && error.message ? error.message : '驾驶舱数据加载失败'
@@ -155,8 +156,8 @@ export default function DashboardPage() {
   return (
     <main className="dash-page">
       <SwissMasthead
-        kicker="Carbon panorama"
-        title="碳排全景驾驶舱"
+        kicker="Carbon intelligence"
+        title="碳排决策驾驶舱"
         description={description}
       />
 
@@ -200,6 +201,7 @@ export default function DashboardPage() {
             <p className="dash-quality" role="status">
               {data.summary.uses_demo_factors ? '含演示因子，仅用于流程验证。' : ''}
               {(data.summary.excluded_count ?? 0) > 0 ? `本快照排除 ${data.summary.excluded_count} 条未确认活动数据。` : ''}
+              {data.summary.run_id && <Link to={`/audit/runs/${encodeURIComponent(data.summary.run_id)}`}>核对依据 →</Link>}
             </p>
           ) : null}
           <StatusStrip data={data} />
@@ -219,11 +221,19 @@ export default function DashboardPage() {
           })} />
           {activeView === 'overview' ? (
             <>
-              <div className="bi-top">
+              <div className="bi-section-intro">
+                <div><span>01 / 判断与行动</span><h2>先定位变化，再处理例外</h2></div>
+                <p>月度实绩与预算同轴比较；异常可直接跳转到核算凭证、盘查或减排方案。</p>
+              </div>
+              <div id="bi-trend" className="bi-top">
                 <TrendSection trend={data.trend} />
                 <ReviewPanel data={data} onShowActivities={() => setDriverMode('category')} />
               </div>
               <ChangeDrivers key={data.summary.run_id || 'empty'} data={data} onScope={openRecords} mode={driverMode} setMode={setDriverMode} />
+              <div className="bi-section-intro bi-section-intro--lower">
+                <div><span>02 / 结构与证据</span><h2>追到具体活动记录</h2></div>
+                <p>范围占比与排放流向均来自同一冻结快照，点击可查看记录。</p>
+              </div>
               <div className="dash-overview">
                 <RingSection ring={data.ring} total={data.summary.total_kgco2e} onScope={openRecords} />
                 <SankeySection sankey={data.sankey} onSelect={openRecords} compact />

@@ -25,6 +25,7 @@ import {
   unitFromFactorUnit,
 } from './constants'
 import { toErrorMessage } from './errors'
+import './records.css'
 
 type RecordCreateDrawerProps = {
   open: boolean
@@ -122,15 +123,6 @@ export default function RecordCreateDrawer({
     // 换了类别，原单位可能不再适用；由新因子的单位分母重新带出
     setUnit('')
     if (value) applyScope(inferScope(value))
-  }
-
-  function handleScopeChange(event: ChangeEvent<HTMLSelectElement>) {
-    const nextScope = event.target.value
-    applyScope(nextScope)
-    if (nextScope === 'scope3') return
-    const factor = factors.find((item) => item.factor_id === factorId)
-    const inferredUnit = factor ? unitFromFactorUnit(factor.unit) : ''
-    if (inferredUnit) setUnit(inferredUnit)
   }
 
   function handleFactorChange(event: ChangeEvent<HTMLSelectElement>) {
@@ -299,14 +291,10 @@ export default function RecordCreateDrawer({
           </SwissSelect>
         </SwissField>
 
-        <SwissField label="Scope" htmlFor="record-create-scope" required>
-          <SwissSelect id="record-create-scope" value={scope} onChange={handleScopeChange}>
-            {SCOPE_OPTIONS.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </SwissSelect>
+        <SwissField label="排放范围" htmlFor="record-create-scope" hint="由业务类别确定，不能手动改成其他范围">
+          <output id="record-create-scope" className="records-form__fixed-scope">
+            {category ? (SCOPE_OPTIONS.find((option) => option.value === scope)?.label ?? scope) : '选择类别后确定'}
+          </output>
         </SwissField>
 
         <div className="records-form__full">

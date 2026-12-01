@@ -3,11 +3,11 @@ from __future__ import annotations
 
 from collections import defaultdict
 from datetime import date
-import re
 
 from fastapi import HTTPException
 
 from ..models import CalculationRun, EmissionBudget
+from .dashboard_trend import month_index, run_rate_reference
 
 SCOPES = {
     "scope1": "范围1 直接排放",
@@ -16,11 +16,21 @@ SCOPES = {
 }
 CATEGORIES = {
     "diesel_combustion": "柴油燃烧",
+    "gasoline_combustion": "汽油燃烧",
+    "natural_gas": "天然气燃烧",
+    "refrigerants": "制冷剂逸散",
     "electricity": "外购电力",
+    "purchased_heat": "外购热力",
     "electronic_components": "电子元器件采购",
     "pcb_materials": "PCB 材料采购",
     "packaging_materials": "包装材料采购",
 }
+SCOPE3_CATEGORY_NAMES = (
+    "采购的商品和服务", "资本货物", "燃料与能源相关活动", "上游运输与配送", "运营产生的废弃物",
+    "商务差旅", "员工通勤", "上游租赁资产", "下游运输与配送", "售出产品的加工",
+    "售出产品的使用", "售出产品的寿命终止处理", "下游租赁资产", "特许经营", "投资",
+)
+CATEGORIES.update({f"scope3_{index:02d}": name for index, name in enumerate(SCOPE3_CATEGORY_NAMES, 1)})
 
 
 def _runs(db, company_id):
@@ -153,36 +163,17 @@ def _production_flow(grouped):
     return {"nodes": list(nodes.values()), "links": links}
 
 
-def _month_index(period):
-    if not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", period or "") or period[:4] == "0000":
-        return None
-    month = date.fromisoformat(period + "-01")
-    return month.year * 12 + month.month - 1
-
-
 def _trend(db, company_id, forecast_months, selected_run):
     history = {}
     if selected_run:
         for row in _runs(db, company_id).filter(CalculationRun.id <= selected_run.id).limit(240):
             summary = _summary(row)
             period = summary["period"]
-            if _month_index(period) is not None and period not in history:
+            if month_index(period) is not None and period not in history:
                 history[period] = {"period": period, "total": summary["total_kgco2e"], **summary["scope_breakdown"],
                                    "run_id": row.run_id}
     historical = sorted(history.values(), key=lambda point: point["period"])[-24:]
-    forecast = []
-    recent = historical[-6:]
-    months = [_month_index(point["period"]) for point in recent]
-    if len(months) >= 3 and months[-1] - months[0] == len(months) - 1:
-        x_mean = (len(recent) - 1) / 2
-        y_mean = sum(point["total"] for point in recent) / len(recent)
-        slope = sum((i - x_mean) * (p["total"] - y_mean) for i, p in enumerate(recent)) / sum(
-            (i - x_mean) ** 2 for i in range(len(recent))
-        )
-        for offset in range(1, min(max(forecast_months, 0), 36) + 1):
-            year, month = divmod(months[-1] + offset, 12)
-            forecast.append({"period": f"{year:04d}-{month + 1:02d}",
-                             "total": round(max(0.0, y_mean + slope * (x_mean + offset)), 6)})
+    forecast = run_rate_reference(historical, forecast_months)
     return {"historical": historical, "forecast": forecast, "target_line": [],
             "target_total_kgco2e": None, "exceed_warning": False}
 

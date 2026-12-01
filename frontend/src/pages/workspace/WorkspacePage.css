@@ -125,3 +125,16 @@
 .ops-analytics a { display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:43px;padding:8px 12px;border:1px solid var(--rule);border-radius:7px;background:var(--paper-raised);color:var(--accent);font-size:13px;font-weight:650; }
 .ops-analytics a:hover { border-color:var(--accent); }
 @media(max-width:620px){.ops-analytics{grid-template-columns:1fr;gap:6px;}}
+.ops-analysis { margin: 29px 0 22px; }
+.ops-analysis header { display: flex; align-items: baseline; flex-wrap: wrap; gap: 7px 20px; margin-bottom: 12px; }
+.ops-analysis header > span { flex-basis: 100%; color: var(--accent); font-size: 10px; font-weight: 750; letter-spacing: .12em; }
+.ops-analysis h2 { margin: 0; font-size: 21px; letter-spacing: -.02em; }
+.ops-analysis header p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.ops-analysis .ops-analytics { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; gap: 10px; }
+.ops-analysis .ops-analytics a { align-items: flex-start; min-height: 82px; padding: 14px 15px; border-radius: 3px; color: var(--ink); }
+.ops-analysis .ops-analytics a:hover { border-color: var(--accent); color: var(--accent); }
+.ops-analysis .ops-analytics a b { display: block; font-size: 14px; line-height: 1.35; }
+.ops-analysis .ops-analytics a small { display: block; margin-top: 7px; color: var(--muted); font-size: 12px; font-weight: 400; }
+.ops-analysis .ops-analytics a .anticon { color: var(--accent); }
+@media(max-width:1000px){.ops-analysis .ops-analytics{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:620px){.ops-analysis .ops-analytics{grid-template-columns:1fr;gap:6px;}.ops-analysis .ops-analytics a{min-height:65px;}}

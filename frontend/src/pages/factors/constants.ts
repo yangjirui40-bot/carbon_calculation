@@ -1,12 +1,17 @@
 /** 因子库页的显示映射与选项；后端字段值保持 snake_case。 */
+import { scope3Categories } from '../../config/scope3'
 
 export const CATEGORY_LABELS: Record<string, string> = {
   diesel_combustion: '柴油燃烧',
   gasoline_combustion: '汽油燃烧',
+  natural_gas: '天然气燃烧',
+  refrigerants: '制冷剂逸散',
   electricity: '外购电力',
+  purchased_heat: '外购热力',
   electronic_components: '电子元器件',
   pcb_materials: 'PCB 材料',
   packaging_materials: '包装材料',
+  ...Object.fromEntries(scope3Categories.map((label, index) => [`scope3_${String(index + 1).padStart(2, '0')}`, `范围 3 · ${label}`])),
 }
 
 export function categoryLabel(value: string): string {
@@ -23,11 +28,14 @@ export function scopeLabel(value: string): string {
   return SCOPE_LABELS[value] ?? value
 }
 
-/** 类别 → Scope 的界面默认映射；后端 factors.py 的 _CATEGORY_SCOPE 未列汽油，页面新建会显式发送 scope */
+/** 类别 → Scope 的界面默认映射，与后端 SCOPE_BY_CATEGORY 保持一致。 */
 const CATEGORY_SCOPE: Record<string, string> = {
   diesel_combustion: 'scope1',
   gasoline_combustion: 'scope1',
+  natural_gas: 'scope1',
+  refrigerants: 'scope1',
   electricity: 'scope2',
+  purchased_heat: 'scope2',
   electronic_components: 'scope3',
   pcb_materials: 'scope3',
   packaging_materials: 'scope3',

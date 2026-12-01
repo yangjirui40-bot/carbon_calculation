@@ -46,7 +46,7 @@ export default function AppShellLayout() {
       rail={<SwissRail groups={groups} activeKey={active} />}
       headerRight={
         <>
-          <div className="carbon-company">
+          <div className={role === 'enterprise' ? 'carbon-company is-static' : 'carbon-company'}>
             <BankOutlined aria-hidden="true" />
             {role !== 'enterprise' && companies.length > 0 ? (
               <select aria-label="当前企业" value={companyId ?? userCompanyId ?? ''}

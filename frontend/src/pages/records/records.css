@@ -148,6 +148,17 @@
 .records-form__full {
   grid-column: 1 / -1;
 }
+.records-form__fixed-scope {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 7px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 650;
+}
 
 .records-form__meta {
   grid-column: 1 / -1;

@@ -79,8 +79,8 @@ class CompanyOut(ORMModel):
 class FactorCreate(BaseModel):
     factor_id: str
     category: str
-    scope: str = "scope3"
-    value: float = Field(ge=0)
+    scope: str | None = None
+    value: float = Field(ge=0, allow_inf_nan=False)
     unit: str
     version: str
     origin: Optional[str] = None
