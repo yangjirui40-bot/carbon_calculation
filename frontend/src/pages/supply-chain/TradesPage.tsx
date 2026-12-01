@@ -90,7 +90,7 @@ export default function TradesPage() {
   return (
     <div className="sc-page">
       <SwissMasthead
-        kicker="协同 / Trades"
+        kicker="协同 / 配额流转"
         title="配额交易与对账"
         description="发起跨企业配额交易，买方确认后自动划转配额并生成对账摘要。"
         actions={
@@ -151,7 +151,7 @@ export default function TradesPage() {
           ) : null}
 
           <SwissSection
-            kicker="Reconciliation"
+            kicker="对账记录"
             title="对账摘要"
             extra={<span>企业：{sellerName}</span>}
           >
@@ -165,7 +165,7 @@ export default function TradesPage() {
           </SwissSection>
 
           <SwissSection
-            kicker="Trades"
+            kicker="流转明细"
             title="交易记录"
             extra={
               <span>

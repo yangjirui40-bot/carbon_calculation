@@ -79,7 +79,7 @@ export default function ResultsPage() {
   return (
     <div className="results-page">
       <SwissMasthead
-        kicker="核算 / Results"
+        kicker="核算 / 结果"
         title="核算结果"
         description={description}
         backTo={{ to: '/calculations', label: '核算中心' }}

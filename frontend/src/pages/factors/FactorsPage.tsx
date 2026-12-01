@@ -131,7 +131,7 @@ export default function FactorsPage() {
 
       {activeTab === 'list' ? (
         <SwissSection
-          kicker="Factors"
+          kicker="排放因子"
           title="因子列表"
           extra={
             isAdmin ? (
@@ -211,7 +211,7 @@ export default function FactorsPage() {
           )}
         </SwissSection>
       ) : (
-        <SwissSection kicker="Factor sets" title="因子集">
+        <SwissSection kicker="因子集" title="因子集">
           <FactorSetsPanel
             data={setsData}
             loading={setsLoading}

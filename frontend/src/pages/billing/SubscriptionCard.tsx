@@ -72,7 +72,7 @@ export default function SubscriptionCard({
     typeof remaining === 'number' ? (remaining <= 0 ? 'fail' : 'accent') : 'default'
 
   return (
-    <SwissSection kicker="Current subscription" title="当前订阅" extra={companyLabel}>
+    <SwissSection kicker="当前套餐" title="当前订阅" extra={companyLabel}>
       <div className="billing-current">
         <div className="billing-current__head">
           <div className="billing-current__identity">

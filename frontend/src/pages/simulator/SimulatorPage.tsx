@@ -34,7 +34,7 @@ export default function SimulatorPage() {
   return (
     <div className="simulator-page">
       <SwissMasthead
-        kicker="分析 / Simulator"
+        kicker="分析 / 减排模拟"
         title="减排路径模拟器"
         description="对比不同减排情景的排放轨迹，并测算投资的 ROI、NPV 与回收期。"
       />

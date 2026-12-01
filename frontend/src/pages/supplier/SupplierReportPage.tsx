@@ -116,13 +116,13 @@ export default function SupplierReportPage() {
   return (
     <div className="supplier-report-page">
       <SwissMasthead
-        kicker="供应商门户 / Report"
+        kicker="供应商门户 / 披露填报"
         title="碳数据填报"
         description="按期间提交排放量与排放强度；提交后自动扣减当年配额。"
       />
 
       {result ? (
-        <SwissSection kicker="Receipt" title="上报已提交">
+        <SwissSection kicker="接收记录" title="上报已提交">
           <div className="report-receipt" role="status">
             <div className="report-receipt__main">
               <div className="report-receipt__kicker">Submission</div>
@@ -164,7 +164,7 @@ export default function SupplierReportPage() {
           </div>
         </SwissSection>
       ) : (
-        <SwissSection kicker="Report" title="填报表单">
+        <SwissSection kicker="披露报告" title="填报表单">
           <form className="report-form" onSubmit={handleSubmit} noValidate>
             <div className="report-form__grid">
               <SwissField

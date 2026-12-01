@@ -22,7 +22,7 @@ export default function AdminUsersPage() {
   return (
     <div className="users-page">
       <SwissMasthead
-        kicker="Admin"
+        kicker="系统管理"
         title="账号开通"
         description="为企业、供应商、审计员或管理员开通账号；开通后账号立即生效。"
       />
@@ -34,7 +34,7 @@ export default function AdminUsersPage() {
           onReset={() => setCreated(null)}
         />
       ) : (
-        <SwissSection kicker="Onboarding" title="开通新账号">
+        <SwissSection kicker="配置向导" title="开通新账号">
           <CreateAccountForm
             companies={companies}
             companiesLoading={loading}

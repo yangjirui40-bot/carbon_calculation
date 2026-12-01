@@ -80,7 +80,7 @@ export default function JobsPanel() {
   return (
     <>
       <SwissSection
-        kicker="Queue"
+        kicker="待处理"
         title="任务队列"
         extra={loading ? '正在加载…' : `${jobs.length} 个任务`}
       >

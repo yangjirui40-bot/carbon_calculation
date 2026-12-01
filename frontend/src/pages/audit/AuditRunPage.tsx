@@ -85,7 +85,7 @@ export default function AuditRunPage() {
   return (
     <div className="audit-page">
       <SwissMasthead
-        kicker="审计 / Trace & Attestation"
+        kicker="审计 / 凭证追溯"
         title="核算穿透与存证"
         description={description}
         backTo={{ to: '/audit', label: '审计日志' }}
@@ -123,7 +123,7 @@ export default function AuditRunPage() {
 
       {view === 'ready' && trace ? (
         <>
-          <SwissSection kicker="Summary" title="运行摘要">
+          <SwissSection kicker="概览" title="运行摘要">
             <div className="audit-summary">
               <div className="audit-summary__stat">
                 <SwissStat
@@ -175,7 +175,7 @@ export default function AuditRunPage() {
 
           <TraceSections trace={trace} selectedRecord={record} onReset={() => setSearch({})} />
 
-          <SwissSection kicker="Attestation" title="哈希存证">
+          <SwissSection kicker="存证信息" title="哈希存证">
             <AttestationPanel
               runId={trace.run_id}
               attestation={attestation}

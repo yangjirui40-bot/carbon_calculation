@@ -69,7 +69,7 @@ export default function SupplierSubmissionsPage() {
   return (
     <div className="supplier-submissions-page">
       <SwissMasthead
-        kicker="供应商门户 / Submissions"
+        kicker="供应商门户 / 填报记录"
         title="上报历史"
         description="查看历次上报记录与上报排放量随期间的变化。"
       />
@@ -86,7 +86,7 @@ export default function SupplierSubmissionsPage() {
       {view === 'ready' ? (
         <>
           <SwissSection
-            kicker="History"
+            kicker="历史记录"
             title="上报记录"
             extra={<span>共 {submissions.length} 条</span>}
           >
@@ -105,7 +105,7 @@ export default function SupplierSubmissionsPage() {
           </SwissSection>
 
           <SwissSection
-            kicker="Trend"
+            kicker="月度趋势"
             title="期间趋势"
             extra={<span>按期间汇总上报排放量</span>}
           >
@@ -114,7 +114,7 @@ export default function SupplierSubmissionsPage() {
 
           {currentQuota ? (
             <SwissSection
-              kicker="Quota"
+              kicker="配额"
               title="当前配额"
               extra={<span>{currentQuota.year} 年度</span>}
             >

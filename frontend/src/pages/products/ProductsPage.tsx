@@ -64,7 +64,7 @@ export default function ProductsPage() {
   return (
     <div className="products-page">
       <SwissMasthead
-        kicker="核算 / Products"
+        kicker="核算 / 产品足迹"
         title="产品碳足迹"
         description="维护产品档案与 BOM，核算单位产品碳足迹并生成核查报告。"
         actions={

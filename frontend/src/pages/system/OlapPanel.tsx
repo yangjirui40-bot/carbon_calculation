@@ -52,7 +52,7 @@ export default function OlapPanel() {
 
   return (
     <SwissSection
-      kicker="OLAP"
+      kicker="分析数据"
       title="星型模型重建"
       extra={
         <SwissButton onClick={handleRefresh} loading={refreshing}>

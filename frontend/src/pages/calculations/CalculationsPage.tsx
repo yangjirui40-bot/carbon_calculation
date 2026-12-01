@@ -103,7 +103,7 @@ export default function CalculationsPage() {
   return (
     <div className="calc-page">
       <SwissMasthead
-        kicker="核算 / Calculations"
+        kicker="核算 / 企业盘查"
         title="核算中心"
         description="发起企业 Scope 1/2/3 核算，并查看全部运行历史。"
         actions={

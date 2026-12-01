@@ -48,7 +48,7 @@ export default function ScopeList({ summary }: ScopeListProps) {
 
   return (
     <SwissSection
-      kicker="Breakdown"
+      kicker="范围构成"
       title="Scope 拆分"
       extra="按本期已确认记录汇总 · kgCO₂e"
     >

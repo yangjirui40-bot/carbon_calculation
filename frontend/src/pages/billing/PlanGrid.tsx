@@ -37,7 +37,7 @@ export default function PlanGrid({
 }: PlanGridProps) {
   return (
     <SwissSection
-      kicker="Plans"
+      kicker="行动计划"
       title="套餐列表"
       extra={plans.length > 0 ? `${plans.length} 个套餐` : undefined}
     >

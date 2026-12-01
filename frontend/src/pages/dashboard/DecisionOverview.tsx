@@ -49,7 +49,7 @@ export function ReviewPanel({data, onShowActivities}: Pick<Props,'data'> & {onSh
   if (summary.uses_demo_factors && summary.run_id) notices.push({tag:'因子',title:'快照含演示因子',reason:'查看快照因子和来源',url:'/audit/runs/'+encodeURIComponent(summary.run_id),level:'info'})
   const assessed = data.production.scope3.filter(row => row.category !== null && row.assessment?.status).length
   if (summary.run_id && assessed < 15) notices.push({tag:'边界',title:`范围 3 还有 ${15-assessed} 类待评估`,reason:'逐类确认适用性和排除理由，不将空白当作零排放',url:'/dashboard?view=scope3',level:'watch'})
-  return <section id="bi-review" className="bi-panel bi-review"><header><div><span className="bi-eyebrow">ACTION QUEUE</span><h2>优先处理</h2></div><span>{notices.length} 项待核对</span></header>
+  return <section id="bi-review" className="bi-panel bi-review"><header><div><span className="bi-eyebrow">待处理事项</span><h2>优先处理</h2></div><span>{notices.length} 项待核对</span></header>
     {!notices.length && <p className="bi-muted">{summary.run_id ? '本快照未触发预算、覆盖或因子提示。' : '完成首次核算后可检查预算及数据覆盖。'}</p>}
     {(showAll ? notices : notices.slice(0, 3)).map(n=>{const body=<><em data-level={n.level}>{n.tag}</em><div><b>{n.title}</b><small>{n.reason}</small></div><span className="bi-open" aria-hidden="true">→</span></>
       return n.url.startsWith('#')?<a key={n.tag} href={n.url}>{body}</a>:<Link key={n.tag} to={n.url}>{body}</Link>})}

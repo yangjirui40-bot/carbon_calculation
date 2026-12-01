@@ -78,7 +78,7 @@ export default function AdminCompaniesPage() {
   return (
     <div className="companies-page">
       <SwissMasthead
-        kicker="Admin"
+        kicker="系统管理"
         title="企业管理"
         description="维护企业档案与租户信息；企业编号创建后不可修改。"
         actions={<SwissButton onClick={openCreate}>新建企业</SwissButton>}
@@ -96,7 +96,7 @@ export default function AdminCompaniesPage() {
       ) : null}
 
       <SwissSection
-        kicker="Companies"
+        kicker="企业列表"
         title="企业列表"
         extra={loading ? '正在加载…' : `${companies.length} 家企业`}
       >

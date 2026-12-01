@@ -107,7 +107,7 @@ export default function TraceSections({ trace, selectedRecord, onReset }: {
         <button type="button" onClick={onReset}>查看全部记录</button>
       </div>}
       <SwissSection
-        kicker="Trace / Factors"
+        kicker="追溯 / 因子来源"
         title="因子清单"
         extra={`${factors.length} 项`}
       >
@@ -120,7 +120,7 @@ export default function TraceSections({ trace, selectedRecord, onReset }: {
       </SwissSection>
 
       <SwissSection
-        kicker="Trace / Records"
+        kicker="追溯 / 活动记录"
         title="记录清单"
         extra={`${records.length} 条`}
       >
@@ -133,7 +133,7 @@ export default function TraceSections({ trace, selectedRecord, onReset }: {
       </SwissSection>
 
       <SwissSection
-        kicker="Trace / Documents"
+        kicker="追溯 / 原始凭证"
         title="关联单据"
         extra={`${documents.length} 份`}
       >
@@ -146,7 +146,7 @@ export default function TraceSections({ trace, selectedRecord, onReset }: {
       </SwissSection>
 
       <SwissSection
-        kicker="Trace / Logs"
+        kicker="追溯 / 操作日志"
         title="审计日志时间线"
         extra={`${auditLogs.length} 条`}
       >

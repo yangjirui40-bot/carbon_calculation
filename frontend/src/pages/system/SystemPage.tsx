@@ -24,7 +24,7 @@ export default function SystemPage() {
   return (
     <div className="system-page">
       <SwissMasthead
-        kicker="Admin"
+        kicker="系统管理"
         title="系统运维"
         description="查看服务健康与 AI 引擎状态、任务队列与数据建模；手动重建 OLAP 星型模型。"
       />

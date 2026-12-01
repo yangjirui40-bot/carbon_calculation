@@ -236,7 +236,7 @@ export default function ReportCenterPage() {
       ) : null}
 
       <SwissSection
-        kicker="Reports"
+        kicker="报告管理"
         title="报告记录"
         extra={reports ? `共 ${reports.length} 份` : undefined}
       >

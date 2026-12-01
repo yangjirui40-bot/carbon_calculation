@@ -47,7 +47,7 @@ export default function EiolcaPage() {
   return (
     <div className="eiolca-page">
       <SwissMasthead
-        kicker="核算 / EIO-LCA"
+        kicker="核算 / 投入产出分析"
         title="EIO-LCA 核算台"
         description="按采购金额与投入产出矩阵计算各部门排放贡献。"
         backTo={{ to: '/calculations', label: '核算中心' }}

@@ -81,7 +81,7 @@ export default function SchemaPanel() {
 
   if (error || loading || !modeling) {
     return (
-      <SwissSection kicker="Model" title="数据模型">
+      <SwissSection kicker="模型状态" title="数据模型">
         {error ? (
           <SwissError message={error} onRetry={reload} />
         ) : loading ? (
@@ -97,7 +97,7 @@ export default function SchemaPanel() {
 
   return (
     <>
-      <SwissSection kicker="OLTP" title="业务库建模（第三范式）">
+      <SwissSection kicker="业务数据" title="业务库建模（第三范式）">
         {!oltp ? (
           <div className="system-state">后端没有返回 OLTP 建模说明。</div>
         ) : (
@@ -113,7 +113,7 @@ export default function SchemaPanel() {
         )}
       </SwissSection>
 
-      <SwissSection kicker="OLAP" title="分析库建模（星型）">
+      <SwissSection kicker="分析数据" title="分析库建模（星型）">
         {!olap ? (
           <div className="system-state">后端没有返回 OLAP 建模说明。</div>
         ) : (

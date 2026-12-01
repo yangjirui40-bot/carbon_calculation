@@ -166,7 +166,7 @@ export default function WorkspacePage() {
   return (
     <main className="ws-page">
       <SwissMasthead
-        kicker="Enterprise workspace"
+        kicker="企业碳管理 / 工作台"
         title="企业工作台"
         description={description}
         actions={resolvedCompanyId && sessionRole !== 'auditor' ? (

@@ -100,7 +100,7 @@ export default function BillingPage() {
   return (
     <div className="billing-page">
       <SwissMasthead
-        kicker="Settings"
+        kicker="配置"
         title="订阅与用量"
         description="查看当前套餐、起止日期与核算/单据配额消耗；管理员可为所选企业切换套餐。"
       />

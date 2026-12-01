@@ -49,7 +49,7 @@ export default function SuppliersPage() {
   return (
     <div className="sc-page">
       <SwissMasthead
-        kicker="协同 / Suppliers"
+        kicker="协同 / 供应商"
         title="供应商档案"
         description="维护供应链供应商的行业、地区、层级、碳强度与风险等级。"
         actions={
@@ -91,7 +91,7 @@ export default function SuppliersPage() {
         />
       ) : (
         <SwissSection
-          kicker="Records"
+          kicker="档案明细"
           title="供应商列表"
           extra={
             <span>

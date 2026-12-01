@@ -40,7 +40,7 @@ export default function DrilldownSection({ drilldown, scope, category, runId, or
 
   if (allKeys.length === 0) {
     return (
-      <SwissSection kicker="Drilldown" title="下钻明细">
+      <SwissSection kicker="下钻分析" title="下钻明细">
         <SwissEmpty
           title="暂无下钻数据"
           description="完成一次企业核算后，这里会按 Scope 列出记录级明细。"
@@ -94,7 +94,7 @@ export default function DrilldownSection({ drilldown, scope, category, runId, or
   }))
 
   return (
-    <SwissSection kicker="Drilldown" title="下钻明细" extra="按 Scope 切换 · kgCO₂e">
+    <SwissSection kicker="下钻分析" title="下钻明细" extra="按 Scope 切换 · kgCO₂e">
       <SwissTabs items={tabs} activeKey={activeKey} onChange={(key) => { setActive(key); setCategory(''); setOrganization(''); setOffset(0) }} />
 
       <div

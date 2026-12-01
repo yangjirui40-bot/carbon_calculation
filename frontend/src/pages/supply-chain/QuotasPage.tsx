@@ -80,7 +80,7 @@ export default function QuotasPage() {
   return (
     <div className="sc-page">
       <SwissMasthead
-        kicker="协同 / Quotas"
+        kicker="协同 / 配额计划"
         title="配额与减排计划"
         description="为供应商分配碳配额，并跟踪减排计划的目标与进度。"
       />
@@ -129,7 +129,7 @@ export default function QuotasPage() {
 
           {activeTab === 'quotas' ? (
             <SwissSection
-              kicker="Quotas"
+              kicker="配额台账"
               title="配额表"
               extra={
                 <span>
@@ -164,7 +164,7 @@ export default function QuotasPage() {
             </SwissSection>
           ) : (
             <SwissSection
-              kicker="Plans"
+              kicker="行动计划"
               title="减排计划"
               extra={
                 <span>

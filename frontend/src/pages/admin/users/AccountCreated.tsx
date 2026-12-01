@@ -22,7 +22,7 @@ export default function AccountCreated({ user, payload, onReset }: AccountCreate
 
   return (
     <SwissSection
-      kicker="Account created"
+      kicker="注册完成"
       title="账号已开通"
       extra={
         <SwissButton variant="ghost" className="users-reset-btn" onClick={onReset}>

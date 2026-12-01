@@ -24,7 +24,7 @@ function usageText(usage: number, quota: number | null | undefined): string {
 /** 订阅用量摘要；接口失败时整块不渲染 */
 export default function SubscriptionPanel({ subscription }: SubscriptionPanelProps) {
   return (
-    <SwissSection kicker="Plan" title="订阅用量" extra={subscription.plan_code.toUpperCase()}>
+    <SwissSection kicker="订阅计划" title="订阅用量" extra={subscription.plan_code.toUpperCase()}>
       <dl className="ws-sub">
         <div className="ws-sub__row">
           <dt>状态</dt>

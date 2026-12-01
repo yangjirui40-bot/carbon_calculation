@@ -156,7 +156,7 @@ export default function DashboardPage() {
   return (
     <main className="dash-page">
       <SwissMasthead
-        kicker="Carbon intelligence"
+        kicker="企业碳管理 / 决策总览"
         title="碳排决策驾驶舱"
         description={description}
       />
@@ -222,7 +222,7 @@ export default function DashboardPage() {
           {activeView === 'overview' ? (
             <>
               <div className="bi-section-intro">
-                <div><span>01 / 判断与行动</span><h2>先定位变化，再处理例外</h2></div>
+                <div><span>状态与异常</span><h2>先定位变化，再处理例外</h2></div>
                 <p>月度实绩与预算同轴比较；异常可直接跳转到核算凭证、盘查或减排方案。</p>
               </div>
               <div id="bi-trend" className="bi-top">
@@ -231,7 +231,7 @@ export default function DashboardPage() {
               </div>
               <ChangeDrivers key={data.summary.run_id || 'empty'} data={data} onScope={openRecords} mode={driverMode} setMode={setDriverMode} />
               <div className="bi-section-intro bi-section-intro--lower">
-                <div><span>02 / 结构与证据</span><h2>追到具体活动记录</h2></div>
+                <div><span>结构与证据</span><h2>追到具体活动记录</h2></div>
                 <p>范围占比与排放流向均来自同一冻结快照，点击可查看记录。</p>
               </div>
               <div className="dash-overview">

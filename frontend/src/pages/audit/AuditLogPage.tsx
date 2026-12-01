@@ -87,12 +87,12 @@ export default function AuditLogPage() {
   return (
     <div className="audit-page">
       <SwissMasthead
-        kicker="审计 / Audit"
+        kicker="审计 / 操作日志"
         title="审计日志"
         description="查询操作与 API 请求日志，按运行编号追溯，并导出 JSON。"
       />
 
-      <SwissSection kicker="Filter" title="筛选条件">
+      <SwissSection kicker="筛选条件" title="筛选条件">
         <AuditLogFilters
           draftRunId={draftRunId}
           limit={limit}
@@ -110,7 +110,7 @@ export default function AuditLogPage() {
         />
       </SwissSection>
 
-      <SwissSection kicker="Logs" title="日志明细" extra={extra}>
+      <SwissSection kicker="日志明细" title="日志明细" extra={extra}>
         {loading ? (
           <div className="audit-state" role="status" aria-busy="true">
             正在加载审计日志…

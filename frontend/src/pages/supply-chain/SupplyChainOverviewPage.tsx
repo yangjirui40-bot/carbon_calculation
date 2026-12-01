@@ -94,7 +94,7 @@ export default function SupplyChainOverviewPage() {
   return (
     <div className="sc-page">
       <SwissMasthead
-        kicker="协同 / Supply Chain"
+        kicker="协同 / 供应链"
         title="供应链碳管理"
         description="检查各层级供应商的填报覆盖、风险热点、内部配额和减排计划。"
         actions={data ? <button className="sc-export-button" type="button" onClick={downloadSnapshot}><DownloadOutlined /> 导出供应链快照</button> : undefined}
@@ -167,7 +167,7 @@ export default function SupplyChainOverviewPage() {
           <SupplyHeatmap key={JSON.stringify([scope.effectiveCompanyId,tier,industry,region,risk])} companyId={scope.effectiveCompanyId} nodes={visible}
             thresholds={data.heatmap.thresholds} selectedId={selectedId} onSelect={selectSupplier} />
           <SwissSection
-            kicker="Topology"
+            kicker="关系网络"
             title="网络拓扑"
             extra={
               <span>
@@ -205,7 +205,7 @@ export default function SupplyChainOverviewPage() {
 
           <div className="sc-overview-grid">
             <SwissSection
-              kicker="Heatmap"
+              kicker="风险热力"
               title="供应商碳强度明细"
               extra={<span>传播碳强度 · {INTENSITY_UNIT}</span>}
             >
@@ -213,7 +213,7 @@ export default function SupplyChainOverviewPage() {
             </SwissSection>
 
             <div className="sc-overview-side">
-              <SwissSection kicker="Risk" title="风险统计" extra="按节点计数">
+              <SwissSection kicker="风险分布" title="风险统计" extra="按节点计数">
                 <div className="sc-stat-grid">
                   <SwissStat
                     label="高风险"
@@ -236,7 +236,7 @@ export default function SupplyChainOverviewPage() {
                 </div>
               </SwissSection>
 
-              <SwissSection kicker="Summary" title="报告摘要" extra="供应链报告实时汇总">
+              <SwissSection kicker="概览" title="报告摘要" extra="供应链报告实时汇总">
                 <div className="sc-summary-grid">
                   <SwissStat
                     label="供应商"
@@ -278,7 +278,7 @@ export default function SupplyChainOverviewPage() {
 
           {scope.canWrite ? (
             <SwissSection
-              kicker="Edge"
+              kicker="关系维护"
               title="新增关系边"
               extra="来源与去向需不同"
             >

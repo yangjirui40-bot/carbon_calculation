@@ -89,7 +89,7 @@ export default function HealthPanel() {
   return (
     <>
       <SwissSection
-        kicker="Runtime"
+        kicker="服务运行"
         title="服务运行状态"
         extra={
           <a
@@ -132,7 +132,7 @@ export default function HealthPanel() {
         ) : null}
       </SwissSection>
 
-      <SwissSection kicker="AI engines" title="AI 引擎状态">
+      <SwissSection kicker="模型能力" title="AI 引擎状态">
         {aiError ? (
           <SwissError message={aiError} onRetry={reload} />
         ) : aiLoading ? (

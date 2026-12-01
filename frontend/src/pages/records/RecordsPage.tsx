@@ -142,7 +142,7 @@ export default function RecordsPage() {
         />
       ) : (
         <SwissSection
-          kicker="Records"
+          kicker="档案明细"
           title="记录列表"
           extra={
             <span role="status">

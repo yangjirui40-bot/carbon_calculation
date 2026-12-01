@@ -50,7 +50,7 @@ export default function SupplierHomePage() {
   return (
     <div className="supplier-home-page">
       <SwissMasthead
-        kicker="供应商门户 / Supplier"
+        kicker="供应商门户 / 工作台"
         title="门户首页"
         description="查看供应商档案、碳强度、风险与配额。"
       />
@@ -66,12 +66,12 @@ export default function SupplierHomePage() {
 
       {view === 'ready' && profile ? (
         <>
-          <SwissSection kicker="Profile" title="供应商档案">
+          <SwissSection kicker="企业档案" title="供应商档案">
             <SupplierProfilePanel profile={profile} />
           </SwissSection>
 
           <SwissSection
-            kicker="Quota"
+            kicker="配额"
             title="配额"
             extra={<span>{profile.quotas.length} 个年度</span>}
           >
@@ -79,14 +79,14 @@ export default function SupplierHomePage() {
           </SwissSection>
 
           <SwissSection
-            kicker="Reduction"
+            kicker="减排计划"
             title="减排计划"
             extra={<span>{profile.reduction_plans.length} 项计划</span>}
           >
             <ReductionPlanTable plans={profile.reduction_plans} />
           </SwissSection>
 
-          <SwissSection kicker="Shortcuts" title="快捷入口">
+          <SwissSection kicker="常用入口" title="快捷入口">
             <PortalShortcuts />
           </SwissSection>
         </>
