@@ -18,6 +18,11 @@ def run_rate_reference(historical: list[dict], forecast_months: int) -> list[dic
     This is a static budget comparison, not a statistical forecast. Missing
     months and incomplete histories produce no reference rather than fake zeros.
     """
+    return project_monthly_level(historical, min(forecast_months, 3))
+
+
+def project_monthly_level(historical: list[dict], months_requested: int) -> list[dict]:
+    """Extend the last three complete consecutive months as a constant planning assumption."""
     recent = historical[-3:]
     if len(recent) != 3:
         return []
@@ -26,7 +31,7 @@ def run_rate_reference(historical: list[dict], forecast_months: int) -> list[dic
         return []
     baseline = sum(point["total"] for point in recent) / 3
     output = []
-    for offset in range(1, min(max(forecast_months, 0), 3) + 1):
+    for offset in range(1, min(max(months_requested, 0), 36) + 1):
         year, month = divmod(months[-1] + offset, 12)
         output.append({"period": f"{year:04d}-{month + 1:02d}", "total": round(baseline, 6)})
     return output

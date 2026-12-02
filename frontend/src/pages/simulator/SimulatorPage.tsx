@@ -74,7 +74,7 @@ export default function SimulatorPage() {
           )
         ) : activeKey === 'trajectory' ? (
           effectiveCompanyId !== null ? (
-            <TrajectoryTab companyId={effectiveCompanyId} />
+            <TrajectoryTab key={effectiveCompanyId} companyId={effectiveCompanyId} />
           ) : (
             <SwissEmpty
               title={pickerVisible ? '请选择企业' : '当前账号未绑定企业'}

@@ -17,7 +17,7 @@ services:
     image: redis:7-alpine
     restart: unless-stopped
   backend:
-    image: carbonspeed-backend:20261120-bi-decisions-r2
+    image: carbonspeed-backend:20261202-acceptance-r3
     build: .
     env_file: .env.local
     environment:

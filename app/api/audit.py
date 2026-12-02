@@ -12,11 +12,11 @@ from ..services import audit_service as svc
 router = APIRouter(prefix="/audit", tags=["绿色金融审计"])
 
 
-def _check_run_access(db, user: User, run_id: str) -> None:
+def _check_run_access(db, user: User, run_id: str, *, write: bool = False) -> None:
     run = db.query(CalculationRun).filter(CalculationRun.run_id == run_id).first()
     if run is None:
         raise HTTPException(status_code=404, detail="核算记录不存在")
-    check_company_access(db, user, run.company_id)
+    check_company_access(db, user, run.company_id, write=write)
 
 
 @router.get("/run/{run_id}/trace")
@@ -27,7 +27,7 @@ def trace(run_id: str, db: Session = Depends(get_db), user: User = Depends(get_c
 
 @router.post("/run/{run_id}/attest")
 def attest(run_id: str, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
-    _check_run_access(db, user, run_id)
+    _check_run_access(db, user, run_id, write=True)
     return svc.attest(db, run_id)
 
 

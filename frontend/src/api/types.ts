@@ -686,6 +686,7 @@ export interface AuditLogEntry {
  * ============================================================ */
 
 export interface ScenarioRecord {
+  forecast_months?: number | null
   scenario_id: string
   scenario_name: string
   baseline_run_id: string | null

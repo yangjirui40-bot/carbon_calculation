@@ -9,7 +9,8 @@ if [ ! -f "$ENV_FILE" ]; then
 fi
 export CARBON_RUNTIME_ENV_FILE="$ENV_FILE"
 docker network inspect adc-clinic_default >/dev/null
-docker image inspect carbonspeed-backend:20261118-final >/dev/null
+image=$(docker compose --env-file "$ENV_FILE" -f deploy.compose.cohost.yml config --images backend)
+docker image inspect "$image" >/dev/null
 docker compose --env-file "$ENV_FILE" -f deploy.compose.cohost.yml config --quiet
 docker compose --env-file "$ENV_FILE" -f deploy.compose.cohost.yml up -d
 printf '%s\n' 'Carbon services started. Verify readiness and add the reviewed Caddy site using the deployment guide.'

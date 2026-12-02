@@ -123,5 +123,5 @@ def compare_scenarios(results: list[dict]) -> dict:
             }
             for x in results
         ],
-        "is_demo": scenario["is_demo"],
+        "is_demo": any(result.get("is_demo", True) for result in results),
     }

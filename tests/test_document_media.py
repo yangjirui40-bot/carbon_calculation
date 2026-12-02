@@ -49,6 +49,18 @@ with TestClient(app) as c:
  hist=c.get(f'/api/v1/documents/{id}/history',headers=h).json()
  check('parse and review events have linked evidence',len(hist['reviews'])==1 and hist['reviews'][0]['parse_id']==hist['parses'][0]['id'])
  with SessionLocal() as db:check('one invoice creates only one accounting record',db.query(BusinessRecord).filter(BusinessRecord.document_id==id).count()==1)
+ result=c.post('/api/v1/calculations/enterprise',headers=h,json={'company_id':company,'period':'2026-11'}).json()
+ assert result['success']
+ run_id=result['run_id']
+ expected=643.92  # 1,200 kWh × 0.5366 kgCO2/kWh
+ snap=c.get(f'/api/v1/dashboard/company/{company}/snapshot',headers=h,params={'run_id':run_id}).json()
+ trace=c.get(f'/api/v1/audit/run/{run_id}/trace',headers=h).json()
+ report=c.post('/api/v1/reports/iso14064',headers=h,json={'company_id':company,'run_id':run_id}).json()
+ check('reviewed PDF reconciles to one run, dashboard, audit record and report',
+       len(trace['records'])==1 and trace['records'][0]['document_id']==id and
+       snap['summary']['run_id']==run_id and
+       all(value==expected for value in (result['data']['total_kgco2e'],snap['summary']['total_kgco2e'],
+           trace['records'][0]['emissions_kgco2e'],report['content']['total_kgco2e'])))
  duplicate=c.post('/api/v1/documents/upload',headers=h,params={'company_id':company},files={'file':('same-invoice.pdf',pdf,'application/pdf')}).json()['id']
  check('identical file cannot create a second emission record',c.post(f'/api/v1/documents/{duplicate}/review',headers=h,json=payload).status_code==409)
  check('reviewed values retained',c.get(f'/api/v1/documents/{id}',headers=h).json()['extracted_fields']['fields']['total_amount']==11300)

@@ -66,6 +66,7 @@ def list_scenarios(company_id: int, db: Session = Depends(get_db), user: User = 
             "baseline_total_kgco2e": s.baseline_total_kgco2e,
             "scenario_total_kgco2e": s.scenario_total_kgco2e,
             "reduction_kgco2e": s.reduction_kgco2e, "reduction_rate": s.reduction_rate,
+            "forecast_months": ((s.result or {}).get("projection") or {}).get("requested_months"),
             "roi": s.roi, "assumptions": (s.result or {}).get("assumptions"),
         }
         for s in scenarios
@@ -138,3 +139,30 @@ def scenario_details(company_id: int, scenario_id: str, run_id: str | None = Non
     if not run:
         raise HTTPException(404, "未找到该情景的核算版本")
     return render_history(db, run)
+
+
+@router.get("/company/{company_id}/saved-trajectories")
+def saved_trajectories(company_id: int, baseline_run_id: str | None = None,
+                       db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    """Compare projections captured at save time, restricted to one enterprise baseline."""
+    from sqlalchemy import func
+
+    check_company_access(db, user, company_id)
+    query = db.query(Scenario).filter_by(company_id=company_id)
+    groups = query.with_entities(Scenario.baseline_run_id, func.count(Scenario.id)).group_by(
+        Scenario.baseline_run_id
+    ).order_by(func.max(Scenario.id).desc())
+    baselines = [{"run_id": run_id, "count": count} for run_id, count in groups if run_id]
+    selected = baseline_run_id or (baselines[0]["run_id"] if baselines else None)
+    if baseline_run_id and not any(row["run_id"] == selected for row in baselines):
+        raise HTTPException(404, "所选基线没有本企业的已保存方案")
+    scenarios = []
+    if selected:
+        rows = query.filter_by(baseline_run_id=selected).with_entities(
+            Scenario.scenario_id, Scenario.scenario_name, Scenario.result["projection"],
+            Scenario.baseline_total_kgco2e, Scenario.reduction_kgco2e,
+        ).order_by(Scenario.id)
+        for scenario_id, name, projection, total, reduction in rows:
+            scenarios.append({"id": scenario_id, "name": name, "baseline_total": total,
+                              "reduction": reduction, "forecast": (projection or {}).get("forecast", [])})
+    return {"baselines": baselines, "selected": selected, "scenarios": scenarios}

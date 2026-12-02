@@ -368,12 +368,18 @@ def run_scenario_calc(
         request["payload"]["assumptions"] = assumptions
 
         if baseline_run_id is not None:
-            trend = get_trend(db, company_id, max(forecast_months, 12 if finance else 0), baseline_run_id)
-            history, future = trend["historical"], trend["forecast"]
+            from .dashboard_trend import project_monthly_level
+            periods = {row.get("period") for row in data["items"]}
+            baseline_period = next(iter(periods)) if len(periods) == 1 else None
+            trend = get_trend(db, company_id, 0, baseline_run_id)
+            history = [point for point in trend["historical"]
+                       if baseline_period and point["period"] <= baseline_period]
+            future = project_monthly_level(history, max(forecast_months, 12 if finance else 0))
             ratio = data["reduction_rate"]
             shown = future[:forecast_months]
             data["projection"] = {
-                "method": "recent_monthly_linear_projection",
+                "method": "constant_recent_three_month_mean",
+                "requested_months": forecast_months,
                 "history_months": len(history),
                 "historical": [{"period": point["period"], "kgco2e": point["total"]} for point in history],
                 "forecast": [{"period": point["period"], "baseline_kgco2e": point["total"],

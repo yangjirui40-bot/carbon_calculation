@@ -103,7 +103,7 @@ with TestClient(app) as client:
            params={"company_id": cid}, files={"file": ("close.csv", csv, "text/csv")}), 409)
     untouched = client.get(api + "/records/page", headers=submitter, params={"company_id": cid, "period": "2026-11"}).json()
     assert untouched["total"] == 0
-    photo = Path("/app/tests/fixtures/invoice_demo.png").read_bytes()
+    photo = (Path(__file__).parent / "fixtures/invoice_demo.png").read_bytes()
     document = expect("锁账期间可先保存原始资料", client.post(api + "/documents/upload", headers=submitter,
                  params={"company_id": cid, "doc_type": "electricity_bill"},
                  files={"file": ("energy.png", photo, "image/png")}), 201)

@@ -139,12 +139,19 @@ export default function ScenarioTab({ companyId, canWrite }: { companyId: number
   }
 
   function loadScenario(row: ScenarioRecord) {
-    setRunId(row.baseline_run_id && runs.some((run) => run.run_id===row.baseline_run_id) ? row.baseline_run_id : '')
+    if (!row.baseline_run_id) return
+    setRunId(row.baseline_run_id)
+    setResult(null)
+    setHorizon(row.forecast_months ?? 6)
+    setNotice([
+      row.forecast_months == null && '旧方案未记录规划时长，本次预演采用 6 个月。',
+      !row.roi && '旧方案未记录投资参数，本次预演采用表单示例值。',
+    ].filter(Boolean).join(''))
     setRates(row.assumptions ?? { electricity_saving_rate:row.electricity_saving_rate, electricity_substitution_rate:0, procurement_reduction_rate:row.procurement_reduction_rate })
-    if (row.roi) setFinance({
+    setFinance(row.roi ? {
       capex:row.roi.capex, annual_saving:row.roi.annual_saving, annual_opex:row.roi.annual_opex,
       carbon_price:row.roi.carbon_price ?? 0, project_life:row.roi.project_life, discount_rate:row.roi.discount_rate,
-    })
+    } : startingFinance)
     setDraftName(row.scenario_name)
   }
 
@@ -157,7 +164,7 @@ export default function ScenarioTab({ companyId, canWrite }: { companyId: number
     purchase:formatPercent(row.procurement_reduction_rate),
     reduction:row.reduction_kgco2e == null ? '—' : `${formatEmission(row.reduction_kgco2e)} kgCO₂e`,
     roi:formatPercent(row.roi?.roi),
-    action:<button type="button" className="sim-restore" onClick={() => loadScenario(row)}>载入参数</button>,
+    action:row.baseline_run_id ? <button type="button" className="sim-restore" onClick={() => loadScenario(row)}>载入参数</button> : '缺少核算基线',
   }))
 
   return (
@@ -169,6 +176,7 @@ export default function ScenarioTab({ companyId, canWrite }: { companyId: number
             <label>核算基线
               <select value={runId} onChange={(event) => {setResult(null);setRunId(event.target.value)}}>
                 <option value="">最近一次成功核算</option>
+                {runId && !runs.some(run => run.run_id === runId) && <option value={runId}>{runId}</option>}
                 {runs.map((run) => <option key={run.run_id} value={run.run_id}>{run.run_id} · {formatEmission(run.total_kgco2e)} kgCO₂e</option>)}
               </select>
             </label>
@@ -199,7 +207,8 @@ export default function ScenarioTab({ companyId, canWrite }: { companyId: number
         </SwissSection>
         <div className="sim-outcome">
           <SwissSection title="排放与减排轨迹" extra={
-            <label className="sim-horizon">预测范围 <select value={horizon} onChange={(event) => setHorizon(Number(event.target.value))}>
+            <label className="sim-horizon">规划时长 <select value={horizon} onChange={(event) => setHorizon(Number(event.target.value))}>
+              {![6,12,24,36].includes(horizon) && <option value={horizon}>{horizon} 个月</option>}
               <option value={6}>6 个月</option><option value={12}>12 个月</option>
               <option value={24}>24 个月</option><option value={36}>36 个月</option>
             </select></label>
@@ -213,7 +222,7 @@ export default function ScenarioTab({ companyId, canWrite }: { companyId: number
               </div>
               <PreviewChart result={result} />
               <p className="sim-footnote">{result.projection.historical.length} 期历史 · {result.projection.forecast.length} 期外推
-                {calculating && ' · 正在重新核算'}。预测假定基线结构延续，保持范围 1 不变。绿电替代量仅调减范围 2 外购电力。</p>
+                {calculating && ' · 正在重新核算'}。基准外推采用基线月及之前连续三个月的平均排放，情景线按方案减排比例折算。缺少连续月份时只显示实绩。</p>
             </div>}
             {!result && !previewError && (calculating ? <p role="status">后端正在预演…</p> :
               <SwissEmpty title="请选择成功的企业核算基线" action={<Link to="/calculations">前往核算</Link>} />)}

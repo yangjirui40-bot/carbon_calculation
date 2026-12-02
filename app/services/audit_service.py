@@ -28,13 +28,13 @@ def add_audit_log(db, action: str, run_id: str | None = None, actor_user_id: int
 
 def _formula(operation: str) -> str:
     if operation == "enterprise":
-        return "E_total = E_Scope1 + E_Scope2 + E_Scope3；E_Scope1 = Σ Q_i(柴油) × EF_i；E_Scope2 = Σ Q_i(电力) × EF_i；E_Scope3 = Σ A_j(采购金额) × EF_j"
+        return "E_total = Σ (活动量或未税金额 × 匹配单位的因子)，按范围 1、2、3 汇总"
     if operation == "eiolca":
         return "E = g · (I-A)^(-1) · y，其中 g 为直接排放强度，L=(I-A)^(-1) 为列昂惕夫逆矩阵"
     if operation == "product":
         return "PCF = Σ A_i × EF_i；单位产品 = PCF / Q_output"
     if operation == "scenario":
-        return "E' = E_S1 + E_S2(1-r_e) + E_S3(1-r_p)；ΔE = E_baseline - E_scenario"
+        return "按方案调整购电量和适用的采购金额后逐条重算，减排量 = 基线排放 − 方案排放"
     return "未知核算模型"
 
 
@@ -148,6 +148,10 @@ def attest(db, run_id: str) -> dict:
     if not run:
         return {"run_id": run_id, "found": False}
 
+    # Serialize chain head selection across concurrent requests, including the first row.
+    if db.get_bind().dialect.name == "postgresql":
+        from sqlalchemy import text
+        db.execute(text("SELECT pg_advisory_xact_lock(117901, 1)"))
     existing = db.query(BlockchainAttestation).filter(BlockchainAttestation.run_id == run_id).first()
     if existing:
         return _attestation_dict(existing, run)
@@ -171,9 +175,10 @@ def attest(db, run_id: str) -> dict:
         onchain_time=datetime.now(timezone.utc),
     )
     db.add(att)
+    db.add(AuditLog(action="attest_blockchain", run_id=run_id,
+                    detail={"hash": chain_digest, "block_height": block_height}))
     db.commit()
     db.refresh(att)
-    add_audit_log(db, "attest_blockchain", run_id=run_id, detail={"hash": chain_digest, "block_height": block_height})
     return _attestation_dict(att, run)
 
 

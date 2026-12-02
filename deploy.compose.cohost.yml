@@ -28,7 +28,7 @@ services:
     mem_limit: 64m
     restart: unless-stopped
   backend:
-    image: carbonspeed-backend:20261120-bi-decisions-r2
+    image: carbonspeed-backend:20261202-acceptance-r3
     env_file: ${CARBON_RUNTIME_ENV_FILE:-.env}
     environment:
       DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@carbonspeed-db:5432/${POSTGRES_DB}

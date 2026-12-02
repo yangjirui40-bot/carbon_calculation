@@ -1,5 +1,6 @@
 import { App } from 'antd'
 import { useState } from 'react'
+import { readSession } from '../../api/modules/auth'
 import { auditApi } from '../../api'
 import type { Attestation, AttestationQuery } from '../../api/types'
 import { SwissButton } from '../../components/swiss'
@@ -104,6 +105,11 @@ export default function AttestationPanel({
         </p>
       </div>
     )
+  }
+
+  const role = readSession()?.user.role
+  if (role !== 'admin' && role !== 'enterprise') {
+    return <p>本次核算尚未存证。企业经办人生成存证后，可在此查看校验结果。</p>
   }
 
   return (
